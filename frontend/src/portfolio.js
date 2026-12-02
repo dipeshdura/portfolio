@@ -1,6 +1,16 @@
-import duraBootstrapScreenshot from "./assets/projects/dura-bootstrap.jpg";
-import portfolioScreenshot from "./assets/projects/portfolio.jpg";
-import youtubeCloneScreenshot from "./assets/projects/youtube-clone.jpg";
+import {
+  SiBootstrap, SiCss3, SiDocker, SiExpo, SiExpress, SiGit, SiGithub, SiHtml5,
+  SiJavascript, SiMongodb, SiMongoose, SiN8N, SiNextdotjs, SiNodedotjs,
+  SiPostgresql, SiPostman, SiPython, SiReact, SiRedis, SiRender, SiSass,
+  SiSupabase, SiThreedotjs, SiVite,
+} from "react-icons/si";
+import { TbApi, TbBrandReactNative, TbSql } from "react-icons/tb";
+import duraxIllustration from "./assets/projects/durax.svg";
+import duraBootstrapScreenshot from "./assets/projects/dura-bootstrap.webp";
+import facebookCloneScreenshot from "./assets/projects/facebook-clone.webp";
+import portfolioScreenshot from "./assets/projects/portfolio.webp";
+import walletExpoIllustration from "./assets/projects/wallet-expo.svg";
+import youtubeCloneScreenshot from "./assets/projects/youtube-clone.webp";
 
 export const siteDescription = "Portfolio of Dipesh Dura, a full-stack developer building web applications with React, Node.js, Express, and MongoDB.";
 
@@ -12,9 +22,35 @@ export const socialLinks = [
 export const contactEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim();
 
 export const skillGroups = [
-  { name: "Frontend", skills: ["JavaScript", "React", "HTML", "CSS", "SCSS"] },
-  { name: "Backend", skills: ["Node.js", "Express", "REST APIs", "MongoDB", "Mongoose"] },
-  { name: "Tools", skills: ["Git", "GitHub", "Postman", "Render"] },
+  {
+    name: "Programming Languages",
+    skills: [["JavaScript", SiJavascript], ["Python", SiPython], ["HTML", SiHtml5], ["CSS", SiCss3], ["SQL", TbSql]],
+  },
+  {
+    name: "Frontend Development",
+    skills: [
+      ["React", SiReact], ["Next.js", SiNextdotjs], ["React Native", TbBrandReactNative], ["Expo", SiExpo],
+      ["SCSS", SiSass], ["Bootstrap", SiBootstrap], ["Three.js", SiThreedotjs],
+    ],
+  },
+  {
+    name: "Backend Development",
+    skills: [["Node.js", SiNodedotjs], ["Express.js", SiExpress], ["REST APIs", TbApi]],
+  },
+  {
+    name: "Database and Storage",
+    skills: [
+      ["MongoDB", SiMongodb], ["PostgreSQL", SiPostgresql], ["Supabase", SiSupabase],
+      ["Redis", SiRedis], ["Mongoose", SiMongoose],
+    ],
+  },
+  {
+    name: "Development and Deployment",
+    skills: [
+      ["Git", SiGit], ["GitHub", SiGithub], ["Docker", SiDocker], ["Vite", SiVite],
+      ["Render", SiRender], ["n8n", SiN8N], ["Postman", SiPostman],
+    ],
+  },
 ];
 
 export const education = [
@@ -52,43 +88,45 @@ export const personalProjects = [
 
 export const projects = [
   {
+    name: "DURAX",
+    description: "An ongoing social commerce app combining shopping and product discovery with seller stores, social posts, stories, and reels. A separate dashboard supports seller workflows.",
+    technologies: ["React Native", "Expo", "Redux Toolkit", "Express", "Supabase", "PostgreSQL", "Next.js"],
+    preview: {
+      src: duraxIllustration,
+      alt: "DURAX illustration linking a shopping bag with storefront, chat, and video symbols",
+      illustration: true,
+    },
+    status: ["In Development", "Private Repository"],
+    flagship: true,
+    featured: true,
+  },
+  {
     name: "Personal Portfolio",
     description: "A responsive portfolio with a React frontend and an Express contact API backed by MongoDB.",
     technologies: ["React", "SCSS", "Express", "MongoDB"],
     source: "https://github.com/dipeshdura/portfolio",
     demo: "https://frontend-468f.onrender.com/",
-    screenshot: portfolioScreenshot,
+    preview: { src: portfolioScreenshot, alt: "Personal Portfolio homepage with a monochrome introduction and portrait" },
     featured: true,
-  },
-  {
-    name: "MERN Auth",
-    description: "A full-stack authentication project with account registration, sign-in, and profile management.",
-    technologies: ["React", "Express", "MongoDB", "JWT"],
-    source: "https://github.com/dipeshdura/mern-auth",
-    featured: true,
-  },
-  {
-    name: "Estate Web App",
-    description: "A real-estate browsing prototype with sample property listings, detail pages, and a Leaflet map.",
-    technologies: ["React", "React Router", "Leaflet", "SCSS"],
-    source: "https://github.com/dipeshdura/estate-web-app",
   },
   {
     name: "Facebook Clone",
     description: "A React prototype of a social feed, with sample posts, a stories reel, and sidebar navigation.",
     technologies: ["React", "Vite", "CSS Modules", "Font Awesome"],
     source: "https://github.com/dipeshdura/facebook-clone",
+    preview: { src: facebookCloneScreenshot, alt: "Local Facebook Clone prototype with a sample feed, stories, and sidebar navigation" },
   },
   {
     name: "Wallet Expo",
     description: "A mobile expense tracker for adding income and expenses, viewing balances, and managing recent transactions.",
     technologies: ["React Native", "Expo", "Express", "Clerk", "Neon Postgres", "Upstash Redis"],
     source: "https://github.com/dipeshdura/wallet-expo",
+    preview: {
+      src: walletExpoIllustration,
+      alt: "Wallet Expo illustration with incoming and outgoing arrows above a transaction list",
+      illustration: true,
+    },
     featured: true,
-  },
-  {
-    name: "Bookworm React Native",
-    description: "The public repository contains links to backend and mobile commits. Their source is unavailable for review.",
   },
   {
     name: "DuraBootstrap",
@@ -96,11 +134,7 @@ export const projects = [
     technologies: ["HTML", "CSS", "Bootstrap 4"],
     source: "https://github.com/dipeshdura/DuraBootstrap",
     demo: "https://dipeshdura.github.io/DuraBootstrap/",
-    screenshot: duraBootstrapScreenshot,
-  },
-  {
-    name: "iDiscuss",
-    description: "The public repository is empty. Project details and source code are unavailable.",
+    preview: { src: duraBootstrapScreenshot, alt: "DuraBootstrap homepage with its programming carousel, navigation, and topic cards" },
   },
   {
     name: "YouTube Clone",
@@ -108,6 +142,6 @@ export const projects = [
     technologies: ["HTML", "CSS"],
     source: "https://github.com/dipeshdura/YoutubeClone",
     demo: "https://dipeshdura.github.io/YoutubeClone/html%20and%20css%20dipeshdura/youtubeClone/youtube.html",
-    screenshot: youtubeCloneScreenshot,
+    preview: { src: youtubeCloneScreenshot, alt: "YouTube Clone exercise showing its video thumbnail grid, sidebar, and search bar" },
   },
 ];

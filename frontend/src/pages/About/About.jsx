@@ -30,20 +30,18 @@ export default function About() {
           </ul>
         </section>
       ))}
-      <section className="about-intro" aria-labelledby="languages-title">
-        <h2 id="languages-title">Language proficiency</h2>
-        <div>
-          <h3>English</h3>
-          <p>IELTS 5.5 · Test taken <time dateTime="2026-01-03">2026.01.03</time></p>
-        </div>
-      </section>
       <section className="skills" aria-labelledby="skills-title">
         <h2 id="skills-title">Technical skills</h2>
         <div className="skill-grid">
           {skillGroups.map(({ name, skills }) => (
             <article className="panel skill-card" key={name}>
               <h3>{name}</h3>
-              <ul className="tags">{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+              <ul className="tags skill-tags">
+                {skills.map(([label, icon]) => {
+                  const Icon = icon;
+                  return <li key={label}><Icon aria-hidden="true" />{label}</li>;
+                })}
+              </ul>
             </article>
           ))}
         </div>

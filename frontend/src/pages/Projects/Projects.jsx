@@ -9,7 +9,7 @@ export default function Projects() {
         <p className="lede">Selected development work and the technologies behind it.</p>
       </header>
       <div className="project-list">
-        {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
+        {projects.map((project) => <ProjectCard key={project.name} project={project} priority={project.flagship} />)}
       </div>
     </>
   );

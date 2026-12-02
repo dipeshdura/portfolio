@@ -1,21 +1,32 @@
 import { IoArrowUpOutline, IoLogoGithub } from "react-icons/io5";
 import "./projects.scss";
 
-export default function ProjectCard({ project, heading = "h2" }) {
-  const { name, description, technologies, source, demo, screenshot } = project;
+export default function ProjectCard({ project, heading = "h2", priority = false }) {
+  const { name, description, technologies, source, demo, preview, status, flagship } = project;
   const Heading = heading;
 
   return (
-    <article className="panel project-card">
-      {screenshot && (
-        <img className="project-screenshot" src={screenshot} alt={name + " project screenshot"} width="800" height="450" loading="lazy" />
-      )}
+    <article className={flagship ? "panel project-card project-card-flagship" : "panel project-card"}>
+      <figure className="project-preview">
+        <img
+          src={preview.src}
+          alt={preview.alt}
+          width="800"
+          height="450"
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+        />
+        {preview.illustration && <figcaption>Project illustration</figcaption>}
+      </figure>
       <div className="project-card-body">
         <Heading>{name}</Heading>
-        <p>{description}</p>
-        {technologies?.length > 0 && (
-          <ul className="tags">{technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+        {status && (
+          <ul className="project-status" aria-label="Project status">
+            {status.map((label) => <li key={label}>{label}</li>)}
+          </ul>
         )}
+        <p>{description}</p>
+        <ul className="tags">{technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
         {(source || demo) && (
           <div className="project-links">
             {source && <a className="text-link" href={source} target="_blank" rel="noopener noreferrer" aria-label={"Source code for " + name}><IoLogoGithub aria-hidden="true" /> Source code</a>}

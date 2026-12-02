@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#141414"/>
+  <circle cx="558" cy="224" r="152" stroke="#414141"/>
+  <circle cx="558" cy="224" r="178" stroke="#292929"/>
+  <path d="M562 224H677M562 224 505 126m57 98-57 98" stroke="#606060" stroke-width="2" stroke-dasharray="5 8"/>
+  <rect x="509" y="174" width="106" height="100" rx="22" fill="#e9e9e9"/>
+  <path d="M536 213h52l-4 35h-44l-4-35Zm13 0v-5a13 13 0 0 1 26 0v5" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="469" y="92" width="70" height="68" rx="13" fill="#232323" stroke="#767676"/>
+  <path d="M487 116h34v22h-15l-9 6v-6h-10v-22Z" stroke="#ddd" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="469" y="288" width="70" height="68" rx="13" fill="#232323" stroke="#767676"/>
+  <path d="m500 309 15 13-15 13v-26Z" fill="#ddd"/>
+  <rect x="642" y="190" width="70" height="68" rx="13" fill="#232323" stroke="#767676"/>
+  <path d="M661 236v-20l4-8h24l4 8v20h-32Zm0-20h32m-20 20v-11h8v11" stroke="#ddd" stroke-width="2" stroke-linejoin="round"/>
+  <text x="72" y="224" fill="#eee" font-family="system-ui, sans-serif" font-size="72" font-weight="750">DURAX</text>
+  <text x="76" y="270" fill="#aaa" font-family="system-ui, sans-serif" font-size="23">Social commerce</text>
+</svg>
