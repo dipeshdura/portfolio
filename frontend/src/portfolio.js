@@ -105,7 +105,7 @@ export const projects = [
     description: "A responsive portfolio with a React frontend and an Express contact API backed by MongoDB.",
     technologies: ["React", "SCSS", "Express", "MongoDB"],
     source: "https://github.com/dipeshdura/portfolio",
-    demo: "https://frontend-468f.onrender.com/",
+    demo: "https://dipesh-portfolio-e8g5.onrender.com/",
     preview: { src: portfolioScreenshot, alt: "Personal Portfolio homepage with a monochrome introduction and portrait" },
     featured: true,
   },
