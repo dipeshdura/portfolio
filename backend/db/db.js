@@ -1,12 +1,9 @@
 import mongoose from "mongoose";
 
-export const connectDB =async()=>{
-    try {
-        await mongoose.connect(process.env.MONGODB_URL);
-        console.log("MONGODB CONNECTED SUCCESSFULLY 🙋‍♂️");
-        
-    } catch (error) {
-        console.log(`${error},${error.message} 😟`);
-        
-    }
+export async function connectDB() {
+  if (!process.env.MONGODB_URL) throw new Error("MONGODB_URL is required");
+  await mongoose.connect(process.env.MONGODB_URL, {
+    serverSelectionTimeoutMS: 5000,
+    bufferCommands: false,
+  });
 }

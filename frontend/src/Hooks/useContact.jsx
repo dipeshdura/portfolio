@@ -1,26 +1,26 @@
+export const apiBaseUrl = import.meta.env.VITE_BASE_URL?.trim().replace(/\/+$/, "") ||
+  (import.meta.env.DEV ? "http://localhost:5000" : "");
 
-const useContact =()=>{
-    const sendContact =async({name,email,subject,message})=>{
+export async function sendContact(submission) {
+  let response;
+  try {
+    response = await fetch(apiBaseUrl + "/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(submission),
+      signal: AbortSignal.timeout(12000),
+    });
+  } catch {
+    throw new Error("Could not reach the contact service. Please try again.");
+  }
 
-        const response =await fetch(`${import.meta.env.VITE_BASE_URL}/api/contact`,{
-            method:"POST",
-            headers:{
-                "Content-Type":"application/json"
-            },
-            body:JSON.stringify({
-                name,
-                email,
-                subject,
-                message:message.replace(/\.$/,"") + " "+"🤝"
-            })
-        });
-        if(!response.ok){
-            throw new Error("Failed to send message");
-        } 
-        const data = await response.json();
-        return data;
-    };
-    return {sendContact};
-};
-
-export default useContact;
+  if (response.status === 429) {
+    throw new Error("Too many attempts. Please try again in a few minutes.");
+  }
+  if (response.status === 400 || response.status === 413) {
+    throw new Error("Please check your email address and keep your message within the field limits.");
+  }
+  if (response.status !== 201) {
+    throw new Error("Your message could not be sent. Please try again.");
+  }
+}

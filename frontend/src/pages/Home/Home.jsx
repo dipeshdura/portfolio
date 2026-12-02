@@ -1,51 +1,43 @@
-import React from 'react'
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
+import { IoArrowDown, IoArrowForward } from "react-icons/io5";
+import SocialLinks from "../../components/SocialLinks";
+import HeroVisual from "./HeroVisual";
+import { projects } from "../../portfolio";
 import "./home.scss";
 
-import profile from "../../assets/profile.jpg";
-import github from "../../assets/github.png";
-import linkedin from "../../assets/linkedin.png";
-const Home = () => {
+const cvFiles = import.meta.glob("../../assets/dipesh-dura-cv.pdf", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const cvUrl = Object.values(cvFiles)[0];
 
-  
+export default function Home() {
+  const featuredProject = projects[0];
+
   return (
-    <div className="home">
-        <div className="left">
-          <h4>Hi I am</h4>
-          <h3>Dipesh Dura</h3>
-          <h1>Web Devloper</h1>
-
-          <div className="social-media-links">
-            <div className="social-media">
-            <Link to={import.meta.env.VITE_GITHUB} target="_blank" >
-              <img src={github} alt={github} className="social-icon" />
-            </Link>
-            </div>
-            <div className="social-media">
-            <Link to={import.meta.env.VITE_LINKEDIN} target="_blank" >
-              <img src={linkedin} alt={linkedin} className="social-icon" />
-
-            </Link>
-            </div>
+    <>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="eyebrow">Full-Stack Developer</p>
+          <h1 id="hero-title">Dipesh<br className="hero-break" /> Dura<span>.</span></h1>
+          <p className="lede">I build responsive web applications with React, Node.js, and MongoDB, from the interface to the API.</p>
+          <div className="hero-actions">
+            <Link className="button button-primary" to="/projects">View projects <IoArrowForward aria-hidden="true" /></Link>
+            {cvUrl && <a className="button" href={cvUrl} download="Dipesh-Dura-CV.pdf">Download CV <IoArrowDown aria-hidden="true" /></a>}
+            <Link className="button" to="/contact">Get in touch</Link>
           </div>
-          <div className="buttons">
-            <Link to="/contact">
-            <button>Let's work Together</button>
-            </Link>
-            <Link to="#" download="my-resume">
-            <button>Download CV</button>
-            </Link>
-          </div>
+          <SocialLinks />
         </div>
-        <div className="right">
-          <div className="circle">
-            <div className="profile-container">
-              <img src={profile} alt={profile} />
-            </div>
-          </div>
+        <HeroVisual />
+      </section>
+      <section className="home-work" aria-labelledby="featured-title">
+        <div>
+          <h2 id="featured-title">Featured project</h2>
+          <p>{featuredProject.name} · {featuredProject.technologies.join(" / ")}</p>
         </div>
-    </div>
-  )
+        <Link className="text-link" to="/projects">Project details <IoArrowForward aria-hidden="true" /></Link>
+      </section>
+    </>
+  );
 }
-
-export default Home

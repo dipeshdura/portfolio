@@ -1,142 +1,77 @@
-import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import SocialLinks from "../../components/SocialLinks";
+import { contactEmail, socialLinks } from "../../portfolio";
+import { apiBaseUrl, sendContact } from "../../Hooks/useContact";
 import "./contact.scss";
-import github from "../../assets/github.png";
-import linkedin from "../../assets/linkedin.png";
-import useContact from "../../Hooks/useContact";
-const Contact = () => {
-  const [isSmall, setIsSmall] =useState(false);
-  useEffect(()=>{
-    const smwidth =window.innerWidth >640;
-    setIsSmall(smwidth);
-  },[])
 
-  const [formData, setFormData] =useState({
-            name: '',
-            email: '',
-            subject: '',
-            message: ''
-          });
+const fields = [
+  { name: "name", label: "Name", maxLength: 100, autoComplete: "name" },
+  { name: "email", label: "Email", type: "email", maxLength: 254, autoComplete: "email" },
+  { name: "subject", label: "Subject", maxLength: 150 },
+  { name: "message", label: "Message", maxLength: 3000 },
+];
 
-  const handleOnChange =(e)=>{
-   
-      setFormData({
-        ...formData,
-        [e.target.id]:e.target.value
-      })
-    
-  }
+export default function Contact() {
+  const [status, setStatus] = useState({ type: "idle", text: "" });
+  const isSending = status.type === "sending";
 
-  const {sendContact} =useContact();
-  const handleSubmit =async(e)=>{
-    e.preventDefault();
-    const {name,email,subject,message} =formData;
-    if(!name || !email || !subject || !message){
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (isSending) return;
+
+    const form = event.currentTarget;
+    const submission = Object.fromEntries(new FormData(form));
+    if (Object.values(submission).some((value) => !value.trim())) {
+      setStatus({ type: "error", text: "Please fill out every field." });
       return;
     }
-    try {
-        const result =await sendContact(formData);
-        console.log("Message sent",result);
-        setFormData({
-            name: '',
-            email: '',
-            subject: '',
-            message: ''
-          })
-    } catch (error) {
-      console.error("Error sending message:",error.message);
-      
-    }
 
+    setStatus({ type: "sending", text: "Sending your message…" });
+    try {
+      await sendContact(submission);
+      form.reset();
+      setStatus({ type: "success", text: "Message sent. Thank you for reaching out." });
+    } catch (error) {
+      setStatus({ type: "error", text: error.message });
+    }
   }
 
   return (
-    <div className="contact">
-      <div className="info">
-        <h1 className="title">👋Let's Connect !</h1>
-        <p className="desc">
-          Have a project in mind or just want to say hi? I'm always open to new
-          opportunities and collaborations.
-        </p>
-      </div>
-      <div className="container">
-        <div className="left">
-          <form  onSubmit={handleSubmit}>
-            <div className="form-box">
-              <label htmlFor="name">Name</label>
-              <input type="text"
-              onChange={handleOnChange}
-               name="name"
-               id="name"
-               placeholder="Name"
-               value={formData.name || ""}
-               autoFocus />
-            </div>
-            <div className="form-box">
-              <label htmlFor="email">Email</label>
-              <input
-                type="email"
-                onChange={handleOnChange}
-                name="email"
-                id="email"
-                value={formData.email || ""}
-                placeholder="example@gmail.com"
-              />
-            </div>
-            <div className="form-box">
-              <label htmlFor="subject">Subject</label>
-              <input type="text"
-              onChange={handleOnChange}
-               name="subject"
-               id="subject"
-               value={formData.subject || ""}
-                placeholder="Subject" />
-            </div>
-            <div className="form-box ">
-              <label htmlFor="message">Message</label>
-              <textarea
-                name="message"
-                onChange={handleOnChange}
-                rows={isSmall ? "10":"5"}
-                id="message"
-                value={formData.message ||""}
-                placeholder="Message...."
-              ></textarea>
-            </div>
-            <div className="form-button">
-              <button>Send Message</button>
-            </div>
-          </form>
-        </div>
-        <div className="right">
-          <div className="rightContainer">
-            <div className="infoContainer">
-              <Link className="social-info" to={import.meta.env.VITE_GITHUB} target="_blank">
-            <div className="icon">
-              <img src={github} alt={github} />
+    <>
+      <header className="page-header">
+        <h1>Contact</h1>
+        <p className="lede">Get in touch about a role, a project, or a potential collaboration.</p>
+      </header>
+      <div className="contact-grid">
+        <section className="panel contact-panel" aria-labelledby="message-title">
+          <h2 id="message-title">Send a message</h2>
+          {apiBaseUrl ? (
+            <form className="contact-form" onSubmit={handleSubmit}>
+              {fields.map(({ name, label, type = "text", maxLength, autoComplete }) => (
+                <div className={name === "name" || name === "email" ? "field" : "field field-wide"} key={name}>
+                  <label htmlFor={name}>{label}</label>
+                  {name === "message" ? (
+                    <textarea id={name} name={name} maxLength={maxLength} required readOnly={isSending} />
+                  ) : (
+                    <input id={name} name={name} type={type} maxLength={maxLength} autoComplete={autoComplete} required readOnly={isSending} />
+                  )}
+                </div>
+              ))}
+              <div className="form-actions field-wide">
+                <button type="submit" className="button button-primary" disabled={isSending}>{isSending ? "Sending…" : "Send message"}</button>
+                <p className="form-status" data-state={status.type} role="status">{status.text}</p>
               </div>
-            <div className="title">GitHub</div>
-              </Link>
-              <Link className="social-info" to={import.meta.env.VITE_LINKEDIN} target="_blank">
-            <div className="icon">
-                <img src={linkedin} alt={linkedin} />
-              </div>
-            <div className="title">LinkedIn</div>
-              </Link>
-
-            </div>
-            <div className="map">
-              <iframe
-                src={import.meta.env.VITE_MAP_LOCATION}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-              ></iframe>
-            </div>
-          </div>
-        </div>
+            </form>
+          ) : <p className="contact-unavailable">The contact form is currently unavailable. You can connect through the links on this page.</p>}
+        </section>
+        {(contactEmail || socialLinks.length > 0) && (
+          <aside className="panel contact-panel contact-links" aria-labelledby="connect-title">
+            <h2 id="connect-title">Social and email</h2>
+            {contactEmail && <a className="text-link" href={"mailto:" + contactEmail}>{contactEmail}</a>}
+            <SocialLinks />
+          </aside>
+        )}
       </div>
-    </div>
+    </>
   );
-};
-
-export default Contact;
+}

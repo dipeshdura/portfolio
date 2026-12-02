@@ -1,25 +1,21 @@
 import Contact from "../models/contact.model.js";
-import { asyncHandler, errorHandler } from "../utils/error.js";
 
-export const contactForm =asyncHandler(async(req,res,next)=>{
-   
-    const {name,email,subject,message} =req.body;
-    if(!name || !email || !subject || !message){
-        return next(errorHandler(400,"Invalid Credentials"));
-    }
-    const contact =new Contact({
-        name,
-        email,
-        subject,
-        message
-    })
-    await contact.save();
-    return res.status(201).json({"message":"Form submitted Successfully 🤝",contact})
-   
-    
+const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export async function contactForm(request, response) {
+  const { name, email, subject, message } = request.body ?? {};
+
+  if (
+    typeof name !== "string" || !name.trim() || name.length > 100 ||
+    typeof email !== "string" || email.length > 254 || !emailFormat.test(email.trim()) ||
+    typeof subject !== "string" || !subject.trim() || subject.length > 150 ||
+    typeof message !== "string" || !message.trim() || message.length > 3000
+  ) {
+    return response.status(400).json({
+      message: "Enter a name, a valid email address, a subject, and a message within the field limits.",
+    });
+  }
+
+  await Contact.create({ name: name.trim(), email: email.trim(), subject: subject.trim(), message });
+  return response.status(201).json({ message: "Message sent. Thank you for reaching out." });
 }
-)
-export const allContact =asyncHandler(async(req,res)=>{
-        const contactForm =await Contact.find({});
-        return res.status(200).json({"users":contactForm});
-})
