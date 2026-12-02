@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 import cors from "cors";
 import mongoose from "mongoose";
 import { once } from "node:events";
-import { connectDB } from "./db/db.js";
+import { connectDB, describeMongoStartupFailure } from "./db/db.js";
 import contactRoute from "./routes/contact.route.js";
 
 dotenv.config();
@@ -59,16 +59,40 @@ export function createApp({
 }
 
 if (import.meta.main) {
+  let stage = "configuration";
   try {
     const app = createApp();
-    await connectDB();
     const port = Number(process.env.PORT || 5000);
+    if (!Number.isInteger(port) || port < 1 || port > 65535) {
+      throw Object.assign(new Error("PORT must be an integer from 1 to 65535"), { code: "PORT_INVALID" });
+    }
+
+    console.info("API startup configuration:", {
+      nodeVersion: process.version,
+      port,
+      portSource: process.env.PORT ? "environment" : "default",
+      trustProxyHops: app.get("trust proxy") || 0,
+      frontendOriginsConfigured: Boolean(process.env.FRONTEND_ORIGINS?.trim()),
+    });
+
+    stage = "mongodb";
+    await connectDB();
+
+    stage = "listen";
     const server = app.listen(port, "0.0.0.0");
     await once(server, "listening");
     console.log("Contact API listening on port", server.address().port);
   } catch (error) {
-    console.error("API startup failed. Check the MongoDB connection and server configuration.", error.name);
-    await mongoose.disconnect();
+    if (stage === "mongodb") {
+      console.error("API startup failed [mongodb]:", describeMongoStartupFailure(error));
+    } else if (stage === "listen") {
+      const reason = ["EADDRINUSE", "EACCES"].includes(error.code) ? error.code : "PORT_BIND_FAILED";
+      console.error("API startup failed [listen]:", reason);
+    } else {
+      const reason = error.code === "PORT_INVALID" ? "PORT_INVALID" : "CHECK_TRUST_PROXY_HOPS";
+      console.error("API startup failed [configuration]:", reason);
+    }
+    await mongoose.disconnect().catch(() => {});
     process.exitCode = 1;
   }
 }
