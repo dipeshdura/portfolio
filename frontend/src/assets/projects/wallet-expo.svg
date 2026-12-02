@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#141414"/>
+  <rect x="415" y="86" width="314" height="278" rx="24" stroke="#333"/>
+  <rect x="442" y="111" width="260" height="227" rx="18" fill="#202020" stroke="#626262"/>
+  <path d="M482 175h42m-33-11-11 11 11 11m90-11h42m-9-11 11 11-11 11M482 208h179M482 264h179" stroke="#bfbfbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="495" cy="236" r="10" fill="#acacac"/>
+  <circle cx="495" cy="294" r="10" stroke="#acacac" stroke-width="2"/>
+  <path d="M519 236h75m-75 58h59m49-58h31m-18 58h18" stroke="#ddd" stroke-width="5" stroke-linecap="round"/>
+  <text x="72" y="210" fill="#eee" font-family="system-ui, sans-serif" font-size="58" font-weight="700">Wallet</text>
+  <text x="72" y="266" fill="#eee" font-family="system-ui, sans-serif" font-size="58" font-weight="700">Expo</text>
+  <text x="76" y="309" fill="#aaa" font-family="system-ui, sans-serif" font-size="21">Income and expenses</text>
+</svg>
