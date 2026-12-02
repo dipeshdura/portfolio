@@ -114,6 +114,7 @@ export const projects = [
     description: "A React prototype of a social feed, with sample posts, a stories reel, and sidebar navigation.",
     technologies: ["React", "Vite", "CSS Modules", "Font Awesome"],
     source: "https://github.com/dipeshdura/facebook-clone",
+    demo: "https://facebook-clone-sh84.onrender.com/",
     preview: { src: facebookCloneScreenshot, alt: "Local Facebook Clone prototype with a sample feed, stories, and sidebar navigation" },
   },
   {
