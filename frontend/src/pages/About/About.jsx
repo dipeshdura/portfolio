@@ -1,4 +1,4 @@
-import { education, experience, skillGroups } from "../../portfolio";
+import { education, experience, personalProjects, skillGroups } from "../../portfolio";
 import "./about.scss";
 
 export default function About() {
@@ -15,7 +15,8 @@ export default function About() {
       {[
         { title: "Education", entries: education },
         { title: "Work experience", entries: experience },
-      ].filter(({ entries }) => entries.length).map(({ title, entries }) => (
+        { title: "Personal projects", entries: personalProjects },
+      ].map(({ title, entries }) => (
         <section className="about-intro" key={title}>
           <h2>{title}</h2>
           <ul className="timeline">
@@ -29,6 +30,13 @@ export default function About() {
           </ul>
         </section>
       ))}
+      <section className="about-intro" aria-labelledby="languages-title">
+        <h2 id="languages-title">Language proficiency</h2>
+        <div>
+          <h3>English</h3>
+          <p>IELTS 5.5 · Test taken <time dateTime="2026-01-03">2026.01.03</time></p>
+        </div>
+      </section>
       <section className="skills" aria-labelledby="skills-title">
         <h2 id="skills-title">Technical skills</h2>
         <div className="skill-grid">
