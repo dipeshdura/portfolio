@@ -21,10 +21,10 @@ async function startApp(t, options = {}) {
   return (path, init) => fetch(base + path, { ...init, signal: AbortSignal.timeout(5000) });
 }
 
-function post(request, body) {
+function post(request, body, headers = {}) {
   return request("/api/contact", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...headers },
     body: JSON.stringify(body),
   });
 }
@@ -97,4 +97,18 @@ test("repeated submissions reach the limiter before another write", async (t) =>
   assert.equal(limited.status, 429);
   assert.ok(limited.headers.get("retry-after"));
   assert.equal(insert.mock.callCount(), 5);
+});
+
+test("a single trusted proxy keeps rate limits separate for different clients", async (t) => {
+  const insert = t.mock.method(Contact, "create", async () => ({}));
+  const request = await startApp(t, { trustProxyHops: 1 });
+  const firstClient = { "X-Forwarded-For": "203.0.113.10" };
+  const secondClient = { "X-Forwarded-For": "203.0.113.20" };
+
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    assert.equal((await post(request, submission, firstClient)).status, 201);
+  }
+  assert.equal((await post(request, submission, firstClient)).status, 429);
+  assert.equal((await post(request, submission, secondClient)).status, 201);
+  assert.equal(insert.mock.callCount(), 6);
 });
