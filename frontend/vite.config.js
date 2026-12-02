@@ -9,8 +9,14 @@ export default defineConfig(({ command, isPreview, mode }) => {
   const unavailable = fileURLToPath(new URL("./src/cvUnavailable.js", import.meta.url));
   const { VITE_PUBLISH_CV } = loadEnv(mode, fileURLToPath(new URL("./", import.meta.url)), "VITE_PUBLISH_CV");
   const isDevServer = command === "serve" && !isPreview;
+  const publishCv = VITE_PUBLISH_CV === "true";
+
+  if (!isDevServer && publishCv && !existsSync(publicCv)) {
+    throw new Error("VITE_PUBLISH_CV=true requires src/assets/dipesh-dura-cv-public.pdf.");
+  }
+
   const cvFile = isDevServer && !existsSync(publicCv) ? privateCv : publicCv;
-  const includeCv = isDevServer || VITE_PUBLISH_CV === "true";
+  const includeCv = isDevServer || publishCv;
 
   return {
     plugins: [react()],
