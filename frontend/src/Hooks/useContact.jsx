@@ -8,7 +8,8 @@ export async function sendContact(submission) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(submission),
-      signal: AbortSignal.timeout(12000),
+      // A free Render API service can take about a minute to wake up.
+      signal: AbortSignal.timeout(import.meta.env.PROD ? 75000 : 12000),
     });
   } catch {
     throw new Error("Could not reach the contact service. Please try again.");
