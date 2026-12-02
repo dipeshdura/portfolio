@@ -92,16 +92,17 @@
 }
 
 .home-work {
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.home-work-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  padding-block: 1.6rem;
-  border-block: 1px solid var(--line);
-
-  h2 { margin-bottom: 0.4rem; }
-  p { color: var(--muted); }
+  margin-bottom: 1rem;
 }
 
 @include mobile {

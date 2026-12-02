@@ -1,20 +1,13 @@
 import { Link } from "react-router-dom";
 import { IoArrowDown, IoArrowForward } from "react-icons/io5";
+import cvUrl from "portfolio-cv";
 import SocialLinks from "../../components/SocialLinks";
 import HeroVisual from "./HeroVisual";
 import { projects } from "../../portfolio";
+import ProjectCard from "../Projects/ProjectCard";
 import "./home.scss";
 
-const cvFiles = import.meta.glob("../../assets/dipesh-dura-cv.pdf", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const cvUrl = Object.values(cvFiles)[0];
-
 export default function Home() {
-  const featuredProject = projects[0];
-
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
@@ -32,11 +25,15 @@ export default function Home() {
         <HeroVisual />
       </section>
       <section className="home-work" aria-labelledby="featured-title">
-        <div>
-          <h2 id="featured-title">Featured project</h2>
-          <p>{featuredProject.name} · {featuredProject.technologies.join(" / ")}</p>
+        <div className="home-work-header">
+          <h2 id="featured-title">Featured projects</h2>
+          <Link className="text-link" to="/projects">All projects <IoArrowForward aria-hidden="true" /></Link>
         </div>
-        <Link className="text-link" to="/projects">Project details <IoArrowForward aria-hidden="true" /></Link>
+        <div className="project-list">
+          {projects.filter((project) => project.featured).map((project) => (
+            <ProjectCard key={project.name} project={project} heading="h3" />
+          ))}
+        </div>
       </section>
     </>
   );

@@ -17,7 +17,7 @@ Run each service from its own directory.
 
 Open `http://localhost:5173`. Run `npm run lint` and `npm run build` from `frontend`. Run `npm test` from `backend`. The automated API tests stub MongoDB operations. To check a real development database, start the API and request `GET http://localhost:5000/health`.
 
-Education, work experience, and featured projects live in `frontend/src/portfolio.js`. Place the public CV at `frontend/src/assets/dipesh-dura-cv.pdf` and rebuild to enable the download.
+Education, experience, and projects live in `frontend/src/portfolio.js`. In development, the download uses `frontend/src/assets/dipesh-dura-cv.pdf` when present. Default production builds exclude it. The ignore rule protects untracked copies only. If the private PDF is already tracked, remove it from the repository and address any copies in Git history and live builds. To publish a CV, use a redacted copy, remove the matching ignore entry, and set `VITE_PUBLISH_CV=true` at build time.
 
 ## Deploy to Render
 

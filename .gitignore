@@ -13,6 +13,9 @@ dist
 dist-ssr
 *.local
 
+# Private CV under review
+/frontend/src/assets/dipesh-dura-cv.pdf
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
