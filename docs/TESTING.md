@@ -39,4 +39,18 @@ Use an explicit test API origin for interactive trials. The preview command stay
 | Documentation and Git | 54 relative links resolved and 15 external HTTPS targets returned 200. Git diff whitespace checks passed. Remote main matched the starting commit. |
 | Live site | Client navigation worked without console errors. Three direct subpage requests failed as recorded in [status](PROJECT_STATUS.md). No production writes. |
 
+### Release recheck, 2026-12-15 at `0a910ed`
+
+| Check | Observed result |
+| --- | --- |
+| Lint, `git diff --check` | Passed. |
+| Production build with `VITE_BASE_URL` set to the API origin and `VITE_PUBLISH_CV=false` | Built. No PDF in `dist`. The production API origin is present. The remaining `localhost` strings are router internals. |
+| Backend tests | 9 of 9 passed on five consecutive runs, about 2.5 s each. |
+| Cold-start timeout | Not reproduced. The missing-configuration subprocess takes about 1 s warm. The 5 s guard in `backend/test/startup.test.js` can be exceeded only by a cold first run, for example with antivirus scanning of `node_modules`. Left unchanged. Raising the guard is a recommended follow-up. |
+| npm audit | Frontend and backend: zero findings. |
+| Isolated MongoDB write | Not rerun. No local server was available. A 600 MB download did not finish, so it was stopped. |
+| Docs | 54 relative links resolved. |
+| Live backend, after deploy `dep-dcggb4ss728c73cumtj0` | `/health` returned 200 `{"status":"ready"}` in 0.84 s, and returned 200 on 12 checks over 4 minutes. An unknown path returned 404. CORS preflight allowed the live site origin and sent no allow header for an unrelated origin. No writes were made to production. Rate limiting was covered by the automated tests only, not exercised live. |
+| Live frontend | `/` returned 200. `/about`, `/projects`, `/contact` returned 404. The bundle holds the dashboard card and the production API origin. It still publishes the PDF. |
+
 These results describe a local Chromium session and point-in-time HTTP checks. Physical devices, other browser engines and authenticated dashboard behavior remain untested.

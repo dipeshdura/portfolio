@@ -40,6 +40,17 @@ The original PDF was removed from tracking and is ignored. Earlier commits still
 
 With explicit approval, replace or remove any sensitive public copy, rebuild, and verify prior asset URLs no longer return PDF bytes. A successful SPA response can be HTML. Check content type and file signature. If old copies persist, request host cache removal or take the affected service offline with approval. A normal commit leaves history intact. Obtain separate authorization for any history cleanup and consult [GitHub's removal guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) for cached references.
 
+## Release record, 2026-12-15
+
+| Service | Live deploy | Notes |
+| --- | --- | --- |
+| dipesh-portfolio | `0a910ed`, `dep-dcga06g473hc739i48i0`, manual | Previous live deploys, `d4334f2` then `7134e77`, are deactivated and are the rollback targets. |
+| portfolio-api | `0a910ed`, `dep-dcggb4ss728c73cumtj0`, manual, live 2026-12-15 09:17 UTC | Node.js 24.24.0, `npm ci` with 88 packages and zero vulnerabilities. The log shows startup configuration, then "listening on port 10000". The previous deploy, `3194474` (`dep-dc82gsdg1s2s738haor0`), is deactivated and is the rollback target. |
+
+A first deploy of `0a910ed` (`dep-dcgg60mgekts73et2nm0`, 09:06 UTC) built successfully but was recorded as `update_failed` 12 s in. The failure reason was empty and no server failure event exists. Render kept the previous deploy live. One retry with no changes succeeded, so the fault is treated as transient. When a deploy fails, read the `deploy_ended` and `server_failed` events first. A `nonZeroExit` reason points to the application. An empty reason does not.
+
+Pending hosted changes, none applied: the `/*` to `/index.html` Rewrite on the static site, `VITE_PUBLISH_CV=false` plus a frontend redeploy, and an API health check path of `/health`. A health check path would make Render verify readiness before switching traffic. Confirm the Atlas connection with `/health` after the backend deploy and before the frontend deploy.
+
 ## Verification and rollback
 
 Only release with approval. Record prior deploys, settings and commits first. Follow [testing](TESTING.md), verify readiness and CORS, hard-refresh each public route and compare the deployed cards and CV state. Use synthetic writes only in an isolated test database.
