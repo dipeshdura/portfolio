@@ -44,12 +44,21 @@ With explicit approval, replace or remove any sensitive public copy, rebuild, an
 
 | Service | Live deploy | Notes |
 | --- | --- | --- |
-| dipesh-portfolio | `0a910ed`, `dep-dcga06g473hc739i48i0`, manual | Previous live deploys, `d4334f2` then `7134e77`, are deactivated and are the rollback targets. |
+| dipesh-portfolio | `580761c`, `dep-dcggiv3l550s73f1heog`, started by saving `VITE_PUBLISH_CV=false`, live 2026-12-15 09:34 UTC | Bundle `index-Bg5F4qOD.js`, no PDF, Download CV hidden. Previous live deploys, `0a910ed` (`dep-dcga06g473hc739i48i0`), `d4334f2` and `7134e77`, are deactivated and are rollback targets. Roll back to `0a910ed` only after reconsidering the CV state, because that build published the PDF. |
 | portfolio-api | `0a910ed`, `dep-dcggb4ss728c73cumtj0`, manual, live 2026-12-15 09:17 UTC | Node.js 24.24.0, `npm ci` with 88 packages and zero vulnerabilities. The log shows startup configuration, then "listening on port 10000". The previous deploy, `3194474` (`dep-dc82gsdg1s2s738haor0`), is deactivated and is the rollback target. |
 
 A first deploy of `0a910ed` (`dep-dcgg60mgekts73et2nm0`, 09:06 UTC) built successfully but was recorded as `update_failed` 12 s in. The failure reason was empty and no server failure event exists. Render kept the previous deploy live. One retry with no changes succeeded, so the fault is treated as transient. When a deploy fails, read the `deploy_ended` and `server_failed` events first. A `nonZeroExit` reason points to the application. An empty reason does not.
 
-Pending hosted changes, none applied: the `/*` to `/index.html` Rewrite on the static site, `VITE_PUBLISH_CV=false` plus a frontend redeploy, and an API health check path of `/health`. A health check path would make Render verify readiness before switching traffic. Confirm the Atlas connection with `/health` after the backend deploy and before the frontend deploy.
+Hosted state after the release:
+
+- The `/*` to `/index.html` Rewrite is behaviorally active. Direct requests to `/about`, `/projects`, `/contact` and an unknown path return 200 HTML without a redirect. The rule itself is not readable through the connected tools.
+- `VITE_PUBLISH_CV=false` is saved on the static site and built into the live bundle. Set `VITE_PUBLISH_CV=true` only after a reviewed public PDF replaces the tracked file.
+- **Still open:** the API health check path is empty. Set it to `/health` in the dashboard so Render verifies readiness before switching traffic.
+- **Still open:** the earlier hashed CV URL is still served. See the next section.
+
+### Earlier assets persist on the host
+
+Observed 2026-12-15 after the `580761c` deploy. The origin keeps files from earlier deploys under their hashed names. `/assets/dipesh-dura-cv-public-BRTiVbOs.pdf` still returned 200 `application/pdf` with a PDF signature, and the replaced bundle `index-DllNCPWL.js` still returned 200 with the earlier deploy's modification time. An unknown asset name returned 404. Disabling publication and redeploying therefore does not retract a file that was already published. Retraction needs a host-side removal or cache purge, or an approved overwrite of that exact path. After any such step, request the path with a fresh query string and from a second network, and confirm the response is neither a PDF signature nor `application/pdf`.
 
 ## Verification and rollback
 
