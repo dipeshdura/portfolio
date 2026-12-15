@@ -34,6 +34,6 @@ Vite embeds public values at build time. See [deployment](DEPLOYMENT.md) for whe
 
 ## CV boundary
 
-Home imports `portfolio-cv`. Development prefers `src/assets/dipesh-dura-cv-public.pdf` and can fall back to the ignored original. Keep development servers private. Production selects only the public path when enabled and fails if that file is missing. Otherwise `cvUnavailable.js` hides the link. The suggested filename is `Dipesh-Dura-CV.pdf`.
+Home imports `portfolio-cv`. The public PDF is no longer tracked. Development uses `src/assets/dipesh-dura-cv-public.pdf` if a reviewed copy is present and can fall back to the ignored original. Keep development servers private. Production selects only the public path when enabled and fails if that file is missing. Add a reviewed public copy before setting `VITE_PUBLISH_CV=true`. Otherwise `cvUnavailable.js` hides the link. The suggested filename is `Dipesh-Dura-CV.pdf`.
 
 The alias controls bundling. It cannot redact a file or remove copies from Git history. Follow [the privacy review](DEPLOYMENT.md) before enabling it.
