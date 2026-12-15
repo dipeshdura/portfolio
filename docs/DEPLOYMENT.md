@@ -53,12 +53,32 @@ Hosted state after the release:
 
 - The `/*` to `/index.html` Rewrite is behaviorally active. Direct requests to `/about`, `/projects`, `/contact` and an unknown path return 200 HTML without a redirect. The rule itself is not readable through the connected tools.
 - `VITE_PUBLISH_CV=false` is saved on the static site and built into the live bundle. Set `VITE_PUBLISH_CV=true` only after a reviewed public PDF replaces the tracked file.
-- **Still open:** the API health check path reads back as empty. The owner reported setting `/health`, but the service record had not changed at 10:18 UTC. Confirm that the setting was saved so Render verifies readiness before switching traffic.
+- The API health check path is `/health`. It read back from Render at 10:43 UTC, and saving it triggered no deploy. Render now verifies readiness before switching traffic.
 - The earlier hashed CV URL was removed by a build-cache-clearing deploy. See the next section.
 
 ### Earlier assets persist on the host
 
-Observed 2026-12-15 after the `580761c` deploy. The origin keeps files from earlier deploys under their hashed names. `/assets/dipesh-dura-cv-public-BRTiVbOs.pdf` still returned 200 `application/pdf` with a PDF signature, and the replaced bundle `index-DllNCPWL.js` still returned 200 with the earlier deploy's modification time. An unknown asset name returned 404. Disabling publication and an ordinary redeploy therefore do not retract a file that was already published. Render documents this: it keeps assets from earlier builds so older clients keep working, and the supported removal is **Clear build cache & deploy**, which the API exposes as the `clearCache` option when triggering a deploy. There is no per-file purge. Applying it to `ebaf18f` on 2026-12-15 09:56 UTC removed the file: the hashed CV URL, `/assets/index-DllNCPWL.js` and the other CV paths all returned 404 with `text/plain` and a `BYPASS` cache status. Any future retraction should use the same step, then request the path with a fresh query string and confirm the response is neither a PDF signature nor `application/pdf`. This does not remove copies in Git history, in the public repository or in third-party caches. Removing those needs a separately approved history rewrite.
+Observed 2026-12-15 after the `580761c` deploy. The origin keeps files from earlier deploys under their hashed names. `/assets/dipesh-dura-cv-public-BRTiVbOs.pdf` still returned 200 `application/pdf` with a PDF signature, and the replaced bundle `index-DllNCPWL.js` still returned 200 with the earlier deploy's modification time. An unknown asset name returned 404. Disabling publication and an ordinary redeploy therefore do not retract a file that was already published. Render documents this: it keeps assets from earlier builds so older clients keep working, and the supported removal is **Clear build cache & deploy**, which the API exposes as the `clearCache` option when triggering a deploy. There is no per-file purge. Applying it to `ebaf18f` on 2026-12-15 09:56 UTC removed the file: the hashed CV URL, `/assets/index-DllNCPWL.js` and the other CV paths all returned 404 with `text/plain` and a `BYPASS` cache status. Any future retraction should use the same step, then request the path with a fresh query string and confirm the response is neither a PDF signature nor `application/pdf`. This does not remove copies in Git history or in third-party caches. For the history, see the next section.
+
+### Git history rewrite, 2026-12-15
+
+Both CV PDFs were removed from all commits with `git-filter-repo --sensitive-data-removal --invert-paths`. It ran on a fresh clone of the GitHub repository, so local checkpoint refs could not be published. Only `main` was pushed, with `git push --force-with-lease=main:<old sha> origin main` and never `--mirror`. `main` went from `f95bbdd` to `f65e46d`, and the history went from 32 commits to 30. The current file tree is unchanged, so Render builds the same output. The first changed commit is `cb87e50`, rewritten as `b150793`. The local repository was then reset to the new `main`, and its old objects were pruned.
+
+GitHub Support cleanup is **pending**. Until GitHub purges them, the old commits stay reachable by SHA, including raw file URLs. After GitHub confirms, check that the old raw URLs return 404.
+
+Render deploy records keep the SHAs they built. The commits cited in these docs map as follows:
+
+| Built or cited as | Rewritten history |
+| --- | --- |
+| `0a910ed` | `3c79486` |
+| `ebaf18f` | `99099ee` |
+| `580761c` | `7fd4482` |
+| `d4334f2` | `008f981` |
+| `7134e77` | `3fe2eb1` |
+| `3194474` | `460e366` |
+| `cb87e50`, `068d69b` | Removed: they only added or removed the private original. |
+
+Use the rewritten SHAs to deploy a specific commit. Old SHAs are history only and will stop resolving once GitHub purges them.
 
 ## Verification and rollback
 
