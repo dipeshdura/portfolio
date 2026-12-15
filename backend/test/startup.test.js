@@ -3,14 +3,19 @@ import { spawnSync } from "node:child_process";
 import test from "node:test";
 import { describeMongoStartupFailure } from "../db/db.js";
 
+// The child process loads about 1,800 files from node_modules. A cold first run on Windows measured
+// 3.8 s for express and 5.0 s for mongoose, against about 1 s warm. This only guards against a hang.
+const STARTUP_TIMEOUT_MS = 30_000;
+
 test("startup identifies missing database configuration without starting HTTP", () => {
   const result = spawnSync(process.execPath, ["index.js"], {
     cwd: new URL("../", import.meta.url),
     env: { ...process.env, MONGODB_URL: "", PORT: "10000", TRUST_PROXY_HOPS: "1" },
     encoding: "utf8",
-    timeout: 5000,
+    timeout: STARTUP_TIMEOUT_MS,
   });
 
+  assert.ifError(result.error);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /API startup failed \[mongodb\]: MONGODB_URL_MISSING/);
   assert.doesNotMatch(result.stdout, /listening/i);
@@ -22,9 +27,10 @@ test("startup omits the URI when reporting a malformed MongoDB connection string
     cwd: new URL("../", import.meta.url),
     env: { ...process.env, MONGODB_URL: uri, PORT: "10000", TRUST_PROXY_HOPS: "1" },
     encoding: "utf8",
-    timeout: 5000,
+    timeout: STARTUP_TIMEOUT_MS,
   });
 
+  assert.ifError(result.error);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /MONGODB_URI_INVALID/);
   assert.doesNotMatch(result.stdout + result.stderr, /private-fixture|example\.test/);
