@@ -31,7 +31,7 @@ Both services use `main`, repository root as working directory and manual deploy
 
 - Use Node.js 24. Let Render provide `PORT`. Set the backend secret and allow the exact live site origin. Verify limits with two clients in staging before trusting a proxy count. The old setup suggestion of one hop remains unverified.
 - Set `VITE_BASE_URL` to the API origin without `/api`. Rebuild for any public setting change. Use the assigned hostname even if a service is renamed.
-- After approval, add a [static site rewrite](https://render.com/docs/redirects-rewrites) from `/*` to `/index.html`. Select **Rewrite**. Direct page requests currently fail. The API exposes `/health`, but Render reported an empty health check path. Evaluate configuring it separately.
+- Keep the [static site rewrite](https://render.com/docs/redirects-rewrites) from `/*` to `/index.html` set to **Rewrite**. Direct page requests work while it is active. The API exposes `/health`. Set it as the service's health check path and confirm that the saved value reads back, because it was still empty on 2026-12-15 at 10:18 UTC.
 - [Static sites](https://render.com/docs/static-sites) and [web services](https://render.com/docs/web-services) deploy separately. Allow time for a [free instance](https://render.com/docs/free) to wake if applicable. Avoid repeated form submissions during startup.
 
 ## CV privacy and prior exposure
@@ -53,7 +53,7 @@ Hosted state after the release:
 
 - The `/*` to `/index.html` Rewrite is behaviorally active. Direct requests to `/about`, `/projects`, `/contact` and an unknown path return 200 HTML without a redirect. The rule itself is not readable through the connected tools.
 - `VITE_PUBLISH_CV=false` is saved on the static site and built into the live bundle. Set `VITE_PUBLISH_CV=true` only after a reviewed public PDF replaces the tracked file.
-- **Still open:** the API health check path is empty. Set it to `/health` in the dashboard so Render verifies readiness before switching traffic.
+- **Still open:** the API health check path reads back as empty. The owner reported setting `/health`, but the service record had not changed at 10:18 UTC. Confirm that the setting was saved so Render verifies readiness before switching traffic.
 - The earlier hashed CV URL was removed by a build-cache-clearing deploy. See the next section.
 
 ### Earlier assets persist on the host
