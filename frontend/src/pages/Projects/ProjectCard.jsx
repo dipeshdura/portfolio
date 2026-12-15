@@ -2,13 +2,14 @@ import { IoArrowUpOutline, IoLogoGithub } from "react-icons/io5";
 import "./projects.scss";
 
 export default function ProjectCard({ project, heading = "h2", priority = false }) {
-  const { name, description, technologies, source, demo, preview, status, flagship } = project;
+  const { name, category, description, technologies, source, demo, preview, status, flagship } = project;
   const Heading = heading;
 
   return (
     <article className={flagship ? "panel project-card project-card-flagship" : "panel project-card"}>
       <figure className="project-preview">
         <img
+          className={preview.monochrome ? "monochrome" : undefined}
           src={preview.src}
           alt={preview.alt}
           width="800"
@@ -19,6 +20,7 @@ export default function ProjectCard({ project, heading = "h2", priority = false 
         {preview.illustration && <figcaption>Project illustration</figcaption>}
       </figure>
       <div className="project-card-body">
+        {category && <p className="project-category">{category}</p>}
         <Heading>{name}</Heading>
         {status && (
           <ul className="project-status" aria-label="Project status">

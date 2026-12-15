@@ -26,6 +26,8 @@
     object-fit: cover;
   }
 
+  .monochrome { filter: grayscale(1); }
+
   figcaption {
     position: absolute;
     bottom: 0.75rem;
@@ -49,6 +51,7 @@
 
   h2, h3 { font-size: 1.4rem; }
   p { color: var(--muted); }
+  .project-category { font-size: 0.82rem; letter-spacing: 0.025em; }
 }
 
 .project-links {

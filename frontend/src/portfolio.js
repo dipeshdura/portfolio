@@ -5,6 +5,7 @@ import {
   SiSupabase, SiThreedotjs, SiVite,
 } from "react-icons/si";
 import { TbApi, TbBrandReactNative, TbSql } from "react-icons/tb";
+import dashboardScreenshot from "./assets/projects/durax-ai-dashboard.webp";
 import duraxIllustration from "./assets/projects/durax.svg";
 import duraBootstrapScreenshot from "./assets/projects/dura-bootstrap.webp";
 import facebookCloneScreenshot from "./assets/projects/facebook-clone.webp";
@@ -101,6 +102,19 @@ export const projects = [
     featured: true,
   },
   {
+    name: "DURAX AI Dashboard",
+    category: "Artificial Intelligence & Automation",
+    description: "A dashboard for tracking AI-assisted development tasks across DURAX. Operators can review plans, check evidence of completed work, and see which tasks need a manual handoff.",
+    technologies: ["Node.js", "JavaScript", "HTML", "CSS", "Render"],
+    preview: {
+      src: dashboardScreenshot,
+      alt: "DURAX AI Dashboard operator sign-in screen",
+      monochrome: true,
+    },
+    status: ["Deployed", "Restricted Access"],
+    featured: true,
+  },
+  {
     name: "Personal Portfolio",
     description: "A responsive portfolio with a React frontend and an Express contact API backed by MongoDB.",
     technologies: ["React", "SCSS", "Express", "MongoDB"],
@@ -127,7 +141,6 @@ export const projects = [
       alt: "Wallet Expo illustration with incoming and outgoing arrows above a transaction list",
       illustration: true,
     },
-    featured: true,
   },
   {
     name: "DuraBootstrap",
