@@ -64,7 +64,7 @@ Observed 2026-12-15 after the `580761c` deploy. The origin keeps files from earl
 
 Both CV PDFs were removed from all commits with `git-filter-repo --sensitive-data-removal --invert-paths`. It ran on a fresh clone of the GitHub repository, so local checkpoint refs could not be published. Only `main` was pushed, with `git push --force-with-lease=main:<old sha> origin main` and never `--mirror`. `main` went from `f95bbdd` to `f65e46d`, and the history went from 32 commits to 30. The current file tree is unchanged, so Render builds the same output. The first changed commit is `cb87e50`, rewritten as `b150793`. The local repository was then reset to the new `main`, and its old objects were pruned.
 
-GitHub Support cleanup is **pending**. Until GitHub purges them, the old commits stay reachable by SHA, including raw file URLs. After GitHub confirms, check that the old raw URLs return 404.
+GitHub Support cleanup is **pending**. Support reported the request as confirmed, but at 11:30 UTC on 2026-12-15 the old commits, raw file URLs, blob pages and blob API endpoints still returned HTTP 200. Until the purge takes effect, the old commits stay reachable by SHA. Recheck `raw.githubusercontent.com/dipeshdura/portfolio/<old sha>/<path>`, `github.com/dipeshdura/portfolio/commit/<old sha>` and `api.github.com/repos/dipeshdura/portfolio/git/blobs/<blob sha>` until they return 404. Use header-only requests for the files.
 
 Render deploy records keep the SHAs they built. The commits cited in these docs map as follows:
 
